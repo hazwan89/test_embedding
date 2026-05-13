@@ -71,7 +71,7 @@ docker-compose -f docker-compose.traefik.yml up -d
 
 ### 2. Update Configuration
 
-The `docker-compose.override.yml` is already configured for Traefik routing to `framework.srv1275643.hstgr.cloud`.
+The `docker-compose.override.yml` is already configured for Traefik routing to `your-domain.com`.
 
 ### 3. Deploy with Traefik
 
@@ -85,7 +85,7 @@ docker-compose ps
 
 ### 4. DNS Configuration
 
-Make sure `framework.srv1275643.hstgr.cloud` points to your server's IP address in your DNS settings.
+Make sure `your-domain.com` points to your server's IP address in your DNS settings.
 
 ### 5. Test Online Access
 
@@ -94,7 +94,7 @@ Make sure `framework.srv1275643.hstgr.cloud` points to your server's IP address 
 ./test_online.sh
 
 # Or test from anywhere
-curl -X POST "https://framework.srv1275643.hstgr.cloud/auth/new?password=YOUR_PASSWORD"
+curl -X POST "https://your-domain.com/auth/new?password=YOUR_PASSWORD"
 ```
 
 ### 6. Traefik Configuration
@@ -104,7 +104,7 @@ The `docker-compose.override.yml` includes these Traefik labels:
 ```yaml
 labels:
   - "traefik.enable=true"
-  - "traefik.http.routers.embedding.rule=Host(`framework.srv1275643.hstgr.cloud`)"
+  - "traefik.http.routers.embedding.rule=Host(`your-domain.com`)"
   - "traefik.http.routers.embedding.entrypoints=websecure"
   - "traefik.http.routers.embedding.tls.certresolver=letsencrypt"
   - "traefik.http.services.embedding.loadbalancer.server.port=80"
