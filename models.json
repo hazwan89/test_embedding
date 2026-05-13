@@ -1,0 +1,15 @@
+{
+  "minilm": {
+    "backend": "sentence_transformers",
+    "model_name": "all-MiniLM-L6-v2",
+    "dimensions": 384,
+    "description": "Fast, lightweight embedding model"
+  },
+  "ollama": {
+    "backend": "ollama",
+    "model_name": "nomic-embed-text",
+    "host": "http://embedding_ollama:11434",
+    "dimensions": 768,
+    "description": "Ollama embedding backend"
+  }
+}

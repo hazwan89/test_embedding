@@ -1,0 +1,26 @@
+[http]
+  [http.routers]
+    [http.routers.embedding]
+      rule = "Host(`framework.srv1275643.hstgr.cloud`)"
+      entryPoints = ["websecure"]
+      service = "embedding"
+      [http.routers.embedding.tls]
+        certResolver = "letsencrypt"
+
+  [http.services]
+    [http.services.embedding]
+      [http.services.embedding.loadBalancer]
+        [[http.services.embedding.loadBalancer.servers]]
+          url = "http://nginx:80"
+
+[api]
+  insecure = true
+
+[providers.file]
+  filename = "/etc/traefik/traefik.yml"
+
+[certificatesResolvers.letsencrypt.acme]
+  email = "admin@srv1275643.hstgr.cloud"
+  storage = "/letsencrypt/acme.json"
+  [certificatesResolvers.letsencrypt.acme.httpChallenge]
+    entryPoint = "web"

@@ -1,0 +1,33 @@
+# Environment
+.env
+.env.local
+
+# Logs
+usage.md
+logs/
+*.log
+
+# Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Credentials
+keys.json
+certs/cert.pem
+certs/key.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db

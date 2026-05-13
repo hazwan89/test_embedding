@@ -1,0 +1,76 @@
+services:
+  # Nginx reverse proxy with TLS
+  nginx:
+    image: nginx:latest
+    container_name: embedding_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - gateway
+    networks:
+      - embedding_network
+    restart: unless-stopped
+
+  # FastAPI Gateway (auth + routing)
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: embedding_gateway
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-in-production}
+      - LOG_FILE=/app/logs/usage.md
+    volumes:
+      - ./keys.json:/app/keys.json
+      - ./models.json:/app/models.json
+      - ./logs:/app/logs
+    expose:
+      - 8000
+    depends_on:
+      - embedding_minilm
+    networks:
+      - embedding_network
+    restart: unless-stopped
+
+  # MiniLM Embedding Service
+  embedding_minilm:
+    image: python:3.11-slim
+    container_name: embedding_minilm
+    working_dir: /app
+    volumes:
+      - ./embedding_service.py:/app/embedding_service.py
+      - ./minilm_requirements.txt:/app/requirements.txt
+    command: sh -c "pip install -q -r requirements.txt && python embedding_service.py"
+    environment:
+      - SERVICE_PORT=8001
+      - SERVICE_MODEL=all-MiniLM-L6-v2
+    expose:
+      - 8001
+    networks:
+      - embedding_network
+    restart: unless-stopped
+
+  # Ollama Service (optional, commented out by default)
+  # embedding_ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: embedding_ollama
+  #   environment:
+  #     - OLLAMA_LOAD_TIMEOUT=60s
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   expose:
+  #     - 11434
+  #   networks:
+  #     - embedding_network
+  #   restart: unless-stopped
+
+networks:
+  embedding_network:
+    driver: bridge
+
+volumes:
+  ollama_data:
